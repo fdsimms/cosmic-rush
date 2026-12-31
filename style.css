@@ -48,7 +48,7 @@ body {
 
 .buttons {
   position: absolute;
-  top: max(8px, env(safe-area-inset-top));
+  top: 8px;
   right: 8px;
   z-index: 2;
   display: flex;
