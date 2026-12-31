@@ -1,233 +1,233 @@
-html, body, h1, h2, div, main, p, ul, li, a {
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: none;
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  text-decoration: none;
-  cursor: default;
 }
 
-a, button {
-  color: #00d;
-  cursor: pointer;
-  text-decoration: underline;
+[hidden] {
+  display: none !important;
 }
 
-ul {
-  list-style: none;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background-color: #fff;
-  font-family: courier, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #08080f url(gamedevtuts_sprites/Backgrounds/farback.gif) center / cover;
   color: #fff;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-group:after {
-  display: block;
-  clear: both;
-  content: "";
+#stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #08080f url(gamedevtuts_sprites/Backgrounds/farback.gif) center / cover;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
 }
 
 #canvas {
-  margin: auto;
-  display: block;
-}
-.canvas-normal {
-  width: 1000px;
-  border-radius: 10px;
-  height: 625px;
-}
-.canvas-full {
-  width: 100%;
-  height: 100%;
-}
-
-.background-normal,
-.background-full {
   display: block;
   width: 100%;
-  left: 0;
   height: 100%;
-  top: 0;
-  background-image: url(gamedevtuts_sprites/Backgrounds/farback.gif);
+  touch-action: none;
+}
+
+.playing #canvas {
+  cursor: none;
+}
+
+.buttons {
   position: absolute;
-  z-index: -1;
-  margin: auto;
-  border-radius: 10px;
-  background-size: cover;
+  top: max(8px, env(safe-area-inset-top));
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
 }
 
-.background-full {
-  border-radius: 0;
-}
-
-.main-normal,
-.main-full {
-  overflow: hidden;
-  display: block;
-  position: absolute;
-}
-
-.main-normal {
-  top: 50%;
-  left: 50%;
-  width: 1000px;
-  height: 625px;
-  transform: translateY(-50%) translateX(-50%);
-}
-
-.main-full {
-  top: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-  left: 0;
-}
-
-#sound-button,
-#play-button,
-#fullscreen-button,
-#github-button {
-  display: block;
-  position: absolute;
+.buttons button {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
   color: #ddd;
   cursor: pointer;
-  z-index: 1;
-  top: 37px;
-  float: right;
 }
 
-#fullscreen-button {
-  right: 12px;
-}
-#play-button {
-  right: 96px;
-}
-
-#sound-button {
-  top: 30px;
-}
-
-#github-button {
-  top: 94%;
-  color: transparent;
-  left: 7px;
-}
-
-.fa-github:before {
+.buttons button:hover {
   color: #fff;
+  background: rgba(0, 0, 0, 0.6);
 }
 
-.fa-volume-off {
-  right: 58px;
-}
-
-.fa-volume-up {
-  right: 45px;
-}
-
-
-.screen-cover {
-  display: block;
+.buttons svg {
   width: 100%;
   height: 100%;
-  position: absolute;
-  z-index: 2;
-  background-color: rgba(0, 0, 0, 0.7);
-  border-radius: 10px;
+  fill: currentColor;
 }
 
-.start-modal,
-.instructions-modal,
-.game-over-modal {
-  position: absolute;
-  color: #fff;
-  z-index: 2;
+.buttons .line,
+.buttons .wave,
+.buttons .slash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
 
-.instructions-modal{
-  text-align: center;
-  top: -400px;
-  left: 50%;
-  -webkit-transition: all 2s ease-in-out;
-  -moz-transition: all 2s ease-in-out;
-  -ms-transition: all 2s ease-in-out;
-  -o-transition: all 2s ease-in-out;
-  transition: all 2s ease-in-out;
-  transform: translateY(-50%) translateX(-50%);
+.buttons .slash {
+  display: none;
 }
 
-.instructions-modal li:last-child {
-  padding-top: 20px;
-}
-.instructions-modal li:first-child {
-  padding-bottom: 15px;
+.buttons .off {
+  color: #888;
 }
 
-.enter-text {
-  text-transform: uppercase;
+.buttons .off .slash {
   display: inline;
 }
 
-.hidden-instructions {
-  top: -400px;
-  left: 50%;
+.buttons .off .wave,
+.buttons .icon-resume,
+.buttons .resume .icon-pause,
+.resume .icon-pause {
+  display: none;
 }
 
-.displayed-instructions {
-  top: 50%;
-  left: 50%;
+.resume .icon-resume {
+  display: inline;
 }
 
-.game-over-modal h1 {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 24px;
-}
-
-.start-modal,
-.game-over-modal {
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 52px 16px 16px;
   text-align: center;
-  top: 50%;
-  left: 50%;
-  transform: translateY(-50%);
-  transform: translateY(-50%) translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
 }
 
-.start-modal h1 {
-  font-size: 30px;
+h1,
+h2 {
   text-transform: uppercase;
   letter-spacing: 5px;
 }
-.start-modal h2 {
-  font-size: 16px;
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+.byline {
   text-transform: lowercase;
-  margin-bottom: 15px;
+  color: #c9c9d6;
 }
 
-.start-modal p {
-  margin-top: 5px;
-  display: inline;
-  text-transform: lowercase;
+.tagline {
+  margin: 6px 0;
 }
 
-
-.start-modal a {
-  display: block;
-  padding-bottom: 10px;
+.controls {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 18px;
+  font-size: 0.9rem;
+  text-align: left;
 }
-.start-modal p > div {
+
+.controls dt {
+  text-align: right;
+  color: #ffc93c;
+}
+
+.main-button {
+  margin-top: 8px;
+  padding: 10px 34px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
   text-transform: uppercase;
-  display: inline;
+  letter-spacing: 3px;
+  cursor: pointer;
 }
 
-.displayed {
-  display: block;
+.main-button:hover,
+.main-button:focus-visible {
+  background: #fff;
+  color: #08080f;
 }
 
-.hidden {
+.main-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+  color: #fff;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.final {
+  font-size: 1.4rem;
+}
+
+.new-best {
+  color: #ffe14d;
+}
+
+a {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #c9c9d6;
+}
+
+.touch {
   display: none;
+  max-width: 18em;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+
+  .touch {
+    display: block;
+  }
+}
+
+@media (max-height: 460px) {
+  .screen {
+    gap: 5px;
+  }
+
+  .controls,
+  .byline {
+    display: none;
+  }
 }

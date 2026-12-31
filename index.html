@@ -1,74 +1,80 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08080f">
+    <meta name="description" content="Shoot. Dodge. But why? An old school space shooter.">
     <title>Cosmic Rush</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
   </head>
-
   <body>
-    <audio id="audio" src="CosmicRush.ogg" loop="true"></audio>
-    <main class="main main-normal group">
-      <div class="screen-cover"></div>
-      <canvas id="canvas" class="canvas-normal" width="1000" height="625">
-      </canvas>
-      <div class="background background-normal"></div>
-      <i id="sound-button" class="fa fa-3x fa-volume-off paused" ></i>
-      <i id="play-button" class="fa fa-2x fa-pause"></i>
-      <i id="fullscreen-button" class="fa fa-2x fa-arrows-alt" ></i>
-      <a id="github-button"
-         class="fa fa-2x fa-github"
-         href="http://github.com/fdsimms/cosmic-rush"
-         target="_blank">
-      </a>
-      <div class="start-modal">
+    <audio id="music" loop preload="auto">
+      <source src="CosmicRush.ogg" type="audio/ogg">
+      <source src="CosmicRush.m4a" type="audio/mp4">
+    </audio>
+    <audio id="boss-music" loop preload="none">
+      <source src="CosmicRush3.ogg" type="audio/ogg">
+      <source src="CosmicRush3.m4a" type="audio/mp4">
+    </audio>
+
+    <main id="stage">
+      <canvas id="canvas" aria-label="Cosmic Rush game area"></canvas>
+
+      <nav class="buttons">
+        <button id="pause-button" type="button" aria-label="Pause" hidden>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <svg class="icon-resume" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>
+        </button>
+        <button id="music-button" type="button" aria-label="Music">
+          <svg viewBox="0 0 24 24"><path d="M9 4l11-2v14.5a3 3 0 1 1-2-2.8V6l-7 1.300V18.500a3 3 0 1 1-2-2.800z"/><path class="slash" d="M3 3l18 18"/></svg>
+        </button>
+        <button id="sound-button" type="button" aria-label="Sound effects">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wave" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12"/><path class="slash" d="M3 3l18 18"/></svg>
+        </button>
+        <button id="fullscreen-button" type="button" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path class="line" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        </button>
+      </nav>
+
+      <section class="screen" data-screen="title">
         <h1>Cosmic Rush</h1>
-        <h2>
-          A game by Frankie Simms
-        </h2>
-        <p>Press <div class="enter-text">enter</div></p>
-      </div>
-      <ul class="instructions-modal hidden-instructions">
-        <li>
-          Shoot. Dodge. But why?
-        </li>
-        <li>
-          Arrow keys to move. Space to shoot.
-        </li>
-        <li>
-          <i class="fa fa-pause"></i> or P for pause and controls.
-        </li>
-        <li>
-          <i class="fa fa-lg fa-volume-off"></i> for music, then
-          <i class="fa fa-lg fa-volume-up"></i> for perfect silence.
-        </li>
-        <li>
-          <i class="fa fa-arrows-alt"></i> for fullscreen.
-        </li>
-        <li>
-           <i class="fa fa-lg fa-github"></i> for the Github repo.
-        </li>
-        <li>
-          Press <div class="enter-text">enter</div> when you understand.
-        </li>
-      </ul>
-      <div class="game-over-modal hidden">
-        <h1>Game over</h1>
-        <h2>But look how well you did</h2>
-        <h2>Press <div class="enter-text">enter</div> to start anew</h2>
-      </div>
+        <p class="byline">A game by Frankie Simms</p>
+        <p class="tagline">Shoot. Dodge. But why?</p>
+        <dl class="controls keys">
+          <dt>Arrows or WASD</dt><dd>Move</dd>
+          <dt>Space</dt><dd>Shoot (hold)</dd>
+          <dt>P</dt><dd>Pause</dd>
+          <dt>M</dt><dd>Music</dd>
+          <dt>N</dt><dd>Sound effects</dd>
+          <dt>F</dt><dd>Full screen</dd>
+        </dl>
+        <p class="touch">Drag anywhere to move. Your ship shoots while you touch.</p>
+        <button id="play-button" class="main-button" type="button" disabled>Play</button>
+        <p class="keys hint">or press Enter</p>
+        <p id="title-best-line">Best: <span id="title-best">0</span></p>
+        <p id="load-error" hidden>Couldn't load the game. Reload the page.</p>
+        <a href="https://github.com/fdsimms/cosmic-rush" target="_blank" rel="noopener">Source on GitHub</a>
+      </section>
+
+      <section class="screen" data-screen="paused" hidden>
+        <h2>Paused</h2>
+        <button id="resume-button" class="main-button" type="button">Resume</button>
+        <p class="keys hint">or press P</p>
+      </section>
+
+      <section class="screen" data-screen="over" hidden>
+        <h2>Game over</h2>
+        <p class="tagline">But look how well you did</p>
+        <p class="final">Score: <span id="final-score"></span></p>
+        <p id="new-best" class="new-best">New best score</p>
+        <p>Wave: <span id="final-wave"></span></p>
+        <p>Best: <span id="final-best"></span></p>
+        <button id="again-button" class="main-button" type="button">Start anew</button>
+        <p class="keys hint">or press Enter</p>
+      </section>
     </main>
 
-    <script type="application/javascript" src="vendor/keymaster.js"></script>
-    <script type="application/javascript" src="lib/util.js"></script>
-    <script type="application/javascript" src="lib/movingObject.js"></script>
-    <script type="application/javascript" src="lib/alien.js"></script>
-    <script type="application/javascript" src="lib/game.js"></script>
-    <script type="application/javascript" src="lib/gameView.js"></script>
-    <script type="application/javascript" src="lib/ship.js"></script>
-    <script type="application/javascript" src="lib/bullet.js"></script>
-    <script type="application/javascript" src="lib/setup.js" ></script>
+    <script type="module" src="lib/main.js"></script>
   </body>
 </html>
